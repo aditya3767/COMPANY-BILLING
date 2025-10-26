@@ -436,7 +436,7 @@ class Buttons(Data):
             # Sending verification success email
             ob = smtplib.SMTP("smtp.gmail.com", 587)
             ob.starttls()
-            ob.login("adityabhoir291@gmail.com", "sheohmubyfsmoomg")  # Use your correct login credentials here
+            ob.login("adityabhoir291@gmail.com", "zsshhflptybnciiq")  # Use your correct login credentials here
 
             msg = MIMEMultipart()
             msg["From"] = "adityabhoir291@gmail.com"
@@ -629,7 +629,7 @@ class Buttons(Data):
                     print(e)
                 # Email configuration
                 sender_email = "adityabhoir291@gmail.com"
-                sender_password = "sheohmubyfsmoomg"
+                sender_password = "zsshhflptybnciiq"
 
                 # Create message container
                 msg = MIMEMultipart('alternative')
