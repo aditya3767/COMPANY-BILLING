@@ -5,23 +5,17 @@ from tkinter import Label, Entry, Button, LabelFrame, RIDGE, GROOVE
 from tkinter import filedialog, messagebox, END
 from PIL import Image, ImageTk
 import re
-import sys
 from tkcalendar import Calendar
 from tkinter import Label, StringVar, OptionMenu, font
-import os
 import random
 import smtplib
 import tkinter as tk
 from tkinter import messagebox
-from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pymongo import MongoClient
-import os
 from reportlab.lib.pagesizes import letter
-from reportlab.platypus import SimpleDocTemplate
 from reportlab.lib.units import inch
-from reportlab.platypus import Table, TableStyle, Paragraph, Spacer, Image
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib import colors
 from pathlib import Path
@@ -32,6 +26,8 @@ import os
 from pymongo.mongo_client import MongoClient
 from pymongo.server_api import ServerApi
 from PIL import Image
+import urllib.parse
+
 
 
 def perfect_center(window, width, height):
@@ -592,12 +588,18 @@ class Buttons(Data):
                 current_datetime = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
 
                 # MongoDB Connection
-                uri = "mongodb+srv://adityabhoir983_db_user:XBa6a8OjYN8odYof@cluster0.vuiu6bb.mongodb.net/?appName=Cluster0"
+                username = os.environ.get('MONGODB_USERNAME', 'adityabhoir983_db_user')
+                password = os.environ.get('MONGODB_PASSWORD', 'HiV2rwczhpH0Cpjq')
+                encoded_password = urllib.parse.quote_plus(password)
+
+                uri = f"mongodb+srv://{username}:{encoded_password}@cluster0.aavnxbi.mongodb.net/pharmacy_db?retryWrites=true&w=majority&appName=Cluster0"
 
                 # Create a new client and connect to the server
                 client = MongoClient(uri, server_api=ServerApi('1'))
 
                 # Send a ping to confirm a successful connection
+
+
                 try:
                     client.admin.command('ping')
                     print("Pinged your deployment. You successfully connected to MongoDB!")
@@ -817,7 +819,11 @@ class Buttons(Data):
         self.center_window(login_window, window_width, window_height)
 
         # MongoDB Atlas connection
-        uri = "mongodb+srv://adityabhoir983_db_user:XBa6a8OjYN8odYof@cluster0.vuiu6bb.mongodb.net/?appName=Cluster0"
+        username = os.environ.get('MONGODB_USERNAME', 'adityabhoir983_db_user')
+        password = os.environ.get('MONGODB_PASSWORD', 'HiV2rwczhpH0Cpjq')
+        encoded_password = urllib.parse.quote_plus(password)
+
+        uri = f"mongodb+srv://{username}:{encoded_password}@cluster0.aavnxbi.mongodb.net/pharmacy_db?retryWrites=true&w=majority&appName=Cluster0"
 
         # Initialize collection as None
         collection = None
